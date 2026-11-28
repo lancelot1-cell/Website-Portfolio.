@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- This line makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lance Prince Div L. Capito | Portfolio</title>
+
+  <!-- Fonts from Google Fonts (free). If you are offline, the page falls back to Impact / Arial. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Tells the CSS that JavaScript is running, so the scroll animations only turn on when they can work -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <!-- TOP BAR: each nav link jumps to the section with the matching id -->
+  <header class="topbar">
+    <div class="progress" id="progress"></div>
+    <a href="#home" class="brand">
+      <span class="brand-main">BSIT Student</span>
+      <span class="brand-sub">Aspiring Graphic Designer</span>
+    </a>
+    <nav>
+      <!-- Same order as the sections on the page. Tapping a link scrolls to the section with that id. -->
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <!-- Giant faded word behind everything (decorative, so screen readers skip it) -->
+      <div class="hero-bg" aria-hidden="true">PORTFOLIO</div>
+
+      <!-- Photo with the background removed (transparent PNG) so the red word shows behind it -->
+      <img src="images/profile.png" alt="Portrait of Lance Prince Div L. Capito in a navy suit" class="hero-photo">
+
+      <div class="hero-text">
+        <p class="script">Hello, I'm</p>
+        <h1>Lance Prince<br>Div L. Capito</h1>
+        <!-- Role line: a short red line, then two labels split by a slash -->
+        <p class="role">
+          <span class="role-line" aria-hidden="true"></span>
+          <span>BSIT Student</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span>Aspiring Graphic Designer</span>
+        </p>
+        <p class="intro">I turn ideas into clean, bold visuals and simple websites. Welcome to my portfolio, where I share what I am learning and building.</p>
+        <p class="status"><span class="dot"></span> Studying at Bukidnon State University</p>
+        <div class="cta">
+          <a href="#projects" class="btn">View Projects</a>
+          <a href="#contact" class="btn ghost">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <p class="turn"><span class="spark">&#10022;</span> Turning ideas into clean, bold visuals.</p>
+        <ul class="stats">
+          <!-- data-count is the number the script counts up to; data-suffix is added after it -->
+          <li><strong data-count="1" data-suffix="st">1st</strong><span>Year<br>Level</span></li>
+          <li><strong data-count="3">3</strong><span>Projects<br>Completed</span></li>
+          <li><strong data-count="2">2</strong><span>Core Languages<br>HTML &amp; CSS</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="block">
+      <div class="block-head">
+        <h2>Selected Projects</h2>
+        <span class="line"></span>
+        <a href="#contact" class="more">Work with me <span>&rarr;</span></a>
+      </div>
+      <p class="block-lead">A website, a logo, and a poster I made. Tap any piece to see it larger.</p>
+
+      <!-- Filter buttons: script.js shows only the projects that match the tapped category -->
+      <div class="filters" id="filters" role="group" aria-label="Filter projects">
+        <button type="button" class="chip active" data-filter="all">All</button>
+        <button type="button" class="chip" data-filter="web">Web</button>
+        <button type="button" class="chip" data-filter="logo">Logo</button>
+        <button type="button" class="chip" data-filter="poster">Poster</button>
+      </div>
+
+      <div class="works" id="works">
+
+        <!-- 01 Survey website, shown inside a phone frame -->
+        <article class="work" data-cat="web">
+          <a class="stage" href="images/project-survey.jpg" target="_blank" rel="noopener" data-lightbox>
+            <span class="phone"><img src="images/project-survey.jpg" alt="Tom Sawyer literary assessment website showing a finished test with a score of 3 out of 8" loading="lazy"></span>
+            <span class="view">Tap to view</span>
+          </a>
+          <div class="work-info">
+            <span class="num">01</span>
+            <div>
+              <span class="tag">Web</span>
+              <h3>Tom Sawyer Survey Website</h3>
+              <p>A web-based literary assessment on <em>The Adventures of Tom Sawyer</em>, with an answer tracker, a progress bar, and a score summary.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 Logo, shown as a round badge -->
+        <article class="work" data-cat="logo">
+          <a class="stage" href="images/project-logo.jpg" target="_blank" rel="noopener" data-lightbox>
+            <span class="logo-disc"><img src="images/project-logo.jpg" alt="Ready, Set, Cook! logo with a flaming wok on a red background" loading="lazy"></span>
+            <span class="view">Tap to view</span>
+          </a>
+          <div class="work-info">
+            <span class="num">02</span>
+            <div>
+              <span class="tag">Logo</span>
+              <h3>Ready, Set, Cook!</h3>
+              <p>A bold logo built around a flaming wok, in red and gold, with a plate-and-utensils icon set into the lettering.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 Poster, shown in a slightly tilted frame -->
+        <article class="work" data-cat="poster">
+          <a class="stage" href="images/project-poster.jpg" target="_blank" rel="noopener" data-lightbox>
+            <span class="poster-frame"><img src="images/project-poster.jpg" alt="Poster titled The Development of Artificial Intelligence in Education with three numbered stages" loading="lazy"></span>
+            <span class="view">Tap to view</span>
+          </a>
+          <div class="work-info">
+            <span class="num">03</span>
+            <div>
+              <span class="tag">Poster</span>
+              <h3>AI in Education Poster</h3>
+              <p>A glowing sci-fi poster that walks through how AI in education grew, from AI-guided learning in the 1990s to personalized learning today.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <h4 class="sub-head">Ongoing Projects</h4>
+      <div class="activities">
+        <article class="activity">
+          <span class="num">04</span>
+          <div>
+            <span class="status-pill"><span class="pulse" aria-hidden="true"></span>Ongoing</span>
+            <h3>Portfolio Design Book</h3>
+            <p>A design plan for my portfolio covering the concept, color palette, typography, and branding before building wireframes.</p>
+          </div>
+        </article>
+        <article class="activity">
+          <span class="num">05</span>
+          <div>
+            <span class="status-pill"><span class="pulse" aria-hidden="true"></span>Ongoing</span>
+            <h3>Personal Website Portfolio</h3>
+            <p>This website, which I keep improving as I learn. It introduces me and shows my skills and work.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT ME -->
+    <section id="about" class="block">
+      <div class="block-head">
+        <h2>About Me</h2>
+        <span class="line"></span>
+      </div>
+      <div class="about-grid">
+        <div class="about-item">
+          <h3>Course &amp; Year</h3>
+          <p>1st year, Bachelor of Science in Information Technology (BSIT 1B) at Bukidnon State University.</p>
+        </div>
+        <div class="about-item">
+          <h3>Interests</h3>
+          <p>Graphic design, web design, and learning how technology and creativity work together.</p>
+        </div>
+        <div class="about-item">
+          <h3>Goals</h3>
+          <p>To grow into a skilled designer and developer who builds clear, user-friendly digital work.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS + PROCESS + QUOTE (three columns on a computer) -->
+    <section id="skills" class="band">
+      <div class="band-col">
+        <h2>Education &amp; Skills</h2>
+
+        <h4>Education</h4>
+        <div class="edu">
+          <p class="edu-title">B.S. in Information Technology</p>
+          <p class="edu-sub">Bukidnon State University &middot; BSIT 1B</p>
+        </div>
+
+        <h4>Certifications</h4>
+        <!-- Tap a certificate to view it larger. Without JavaScript, the link opens the image in a new tab. -->
+        <ul class="certs">
+          <li>
+            <a href="images/cert-html.jpg" class="cert" target="_blank" rel="noopener" data-lightbox>
+              <img src="images/cert-html.jpg" alt="Certificate of completion: HTML Essentials, Cisco Networking Academy" loading="lazy">
+              <span><strong>HTML Essentials</strong><small>Cisco Networking Academy &middot; 27 Nov 2026</small></span>
+            </a>
+          </li>
+          <li>
+            <a href="images/cert-css.jpg" class="cert" target="_blank" rel="noopener" data-lightbox>
+              <img src="images/cert-css.jpg" alt="Certificate of completion: CSS Essentials, Cisco Networking Academy" loading="lazy">
+              <span><strong>CSS Essentials</strong><small>Cisco Networking Academy &middot; 27 Nov 2026</small></span>
+            </a>
+          </li>
+        </ul>
+
+        <h4>Technical Skills</h4>
+        <ul class="tags">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>Graphic Design</li>
+          <li>Computer Troubleshooting</li>
+          <li>MS Office</li>
+          <li>Google Workspace</li>
+        </ul>
+
+        <h4>Personal Skills</h4>
+        <ul class="tags">
+          <li>Creativity</li>
+          <li>Time Management</li>
+          <li>Teamwork</li>
+          <li>Communication</li>
+          <li>Willingness to Learn</li>
+        </ul>
+      </div>
+
+      <div class="band-col">
+        <h2>My Process</h2>
+        <ol class="steps">
+          <li><span class="circle">1</span><div><h5>Discover</h5><p>Understanding the goal, the audience, and what is needed.</p></div></li>
+          <li><span class="circle">2</span><div><h5>Ideate</h5><p>Sketching, planning, and choosing the right concept.</p></div></li>
+          <li><span class="circle">3</span><div><h5>Design</h5><p>Building visuals with clear colors, fonts, and spacing.</p></div></li>
+          <li><span class="circle">4</span><div><h5>Develop</h5><p>Turning the design into working HTML and CSS.</p></div></li>
+          <li><span class="circle">5</span><div><h5>Deliver</h5><p>Testing on computer and phone, then submitting.</p></div></li>
+        </ol>
+      </div>
+
+      <div class="band-col quote">
+        <span class="quote-mark">&ldquo;</span>
+        <p class="quote-text">I like finishing what I start and improving a little with every output.</p>
+        <p class="signature">Lance</p>
+        <p class="quote-foot">Let's create something great together.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="contact-text">
+        <h2>Let's Work<br>Together <span class="spark">&#10022;</span></h2>
+        <p>I am open to school collaborations and new projects. Reach out and let's make something clean and useful.</p>
+      </div>
+
+      <ul class="contact-list">
+        <!-- mailto: opens the email app. target="_blank" opens the social pages in a new tab. -->
+        <li><span class="ico">@</span><a href="mailto:lancelotseventh@gmail.com">lancelotseventh@gmail.com</a></li>
+        <li><span class="ico">IG</span><a href="https://www.instagram.com/xlnce.7" target="_blank" rel="noopener">instagram.com/xlnce.7</a></li>
+        <li><span class="ico">f</span><a href="https://www.facebook.com/profile.php?id=61591623084659" target="_blank" rel="noopener">Lance on Facebook</a></li>
+        <li><span class="ico">&#8962;</span><span>Bukidnon State University</span></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer-kicker">Open for school collaborations</p>
+    <h2 class="footer-title">Ready To Work <span>With You</span></h2>
+    <p class="footer-text">Have a website, a logo, or a poster in mind? Let's make something clean and useful together.</p>
+    <div class="cta">
+      <a href="mailto:lancelotseventh@gmail.com" class="btn">Email Me</a>
+      <a href="#contact" class="btn ghost">Contact Details</a>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Lance Prince Div L. Capito &middot; BSIT 1B, BukSU</p>
+      <p>Designed and coded from scratch with HTML, CSS, and a little JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Certificate viewer: hidden until a certificate is tapped (controlled by script.js) -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Certificate preview">
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close preview">&times;</button>
+    <img id="lbImg" src="" alt="">
+  </div>
+
+  <!-- Back to top button (appears after you scroll down) -->
+  <a href="#home" class="to-top" id="toTop" aria-label="Back to top">&uarr;</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
